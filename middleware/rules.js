@@ -1,0 +1,27 @@
+// Règles d'adaptation (ECA). Ordre de la liste = ordre de priorité (la première règle active donne l'explication affichée).
+// d = contexte interprété (calculé par engine.js), ui = état d'interface à envoyer à la borne.
+export const RULES = [
+  { id: 'R5', context: 'C1', name: 'Veille après absence prolongée',
+    when: d => !d.awake, apply: ui => { ui.mode = 'standby'; } },
+  { id: 'R7', context: 'C4', name: 'Position incertaine : demander confirmation (question sur le téléphone)',
+    when: d => !!d.confirm, apply: (ui, d) => { ui.confirm = d.confirm; ui.explain ??= { key: 'ex_R7', undo: null }; } },
+  { id: 'R11', context: 'C6', name: 'Défaillance d’une source : mode dégradé, pas d’adaptation sur une donnée indisponible',
+    when: d => d.faults.length > 0, apply: (ui, d) => { ui.degraded = d.faults; ui.explain ??= { key: 'ex_R11', undo: null }; } },
+  { id: 'R6', context: 'C4', name: 'Ascenseur hors service : trajets recalculés',
+    when: d => d.alerts.length > 0, apply: (ui, d) => { ui.alert = d.alerts; } },
+  { id: 'R3', context: 'C2', name: 'Forte affluence : mode express, données masquées, redirection',
+    when: d => d.awake && d.crowd === 'forte' && !d.override,
+    apply: (ui, d) => { ui.mode = 'express'; ui.masked = true; ui.redirect = d.redirect; ui.explain ??= { key: 'ex_R3', undo: 'full_interface' }; } },
+  { id: 'R4', context: 'C5', name: 'Profil détecté : langue et accessibilité appliquées',
+    when: d => d.awake && !!d.user, apply: ui => { ui.explain ??= { key: 'ex_R4', undo: 'reset_settings' }; } },
+  { id: 'R10', context: 'C3', name: 'Changement de salle signalé',
+    when: d => d.awake && !!d.roomChange, apply: (ui, d) => { ui.roomChange = d.roomChange; ui.explain ??= { key: 'ex_R10', undo: null }; } },
+  { id: 'R2', context: 'C3', name: 'Séance imminente affichée en tête',
+    when: d => d.awake && !!d.seance, apply: (ui, d) => { ui.notice = d.seance; } },
+  { id: 'R9', context: 'C5', name: 'Visiteur sans carte : interface standard',
+    when: d => d.awake && !d.user, apply: ui => { ui.visitor = true; ui.explain ??= { key: 'ex_R9', undo: null }; } },
+  { id: 'R1', context: 'C1', name: 'Réveil sur présence stable',
+    when: d => d.awake, apply: () => {} },
+  { id: 'R8', context: 'C4', name: 'Suivi du trajet : balise RFID lue',
+    when: d => d.tracking, apply: ui => { ui.tracking = true; } },
+];

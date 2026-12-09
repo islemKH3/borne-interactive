@@ -1,0 +1,16 @@
+{
+  "name": "borne-interactive-m1-pervasif",
+  "private": true,
+  "scripts": {
+    "install:all": "npm install && npm --prefix borne-app install",
+    "app": "npm --prefix borne-app run dev",
+    "mw": "npm --prefix middleware start",
+    "start": "concurrently -n app,mw -c green,blue \"npm run app\" \"npm run mw\"",
+    "demo": "npm --prefix middleware run demo",
+    "test": "npm --prefix middleware test",
+    "demo:auto": "npm --prefix middleware run demo:auto"
+  },
+  "devDependencies": {
+    "concurrently": "^9.0.1"
+  }
+}

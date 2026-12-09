@@ -1,0 +1,11 @@
+{
+  "name": "borne-middleware",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node server.js",
+    "demo": "node scenario.js",
+    "test": "node test/engine.test.js",
+    "demo:auto": "node scenario-auto.js"
+  }
+}
