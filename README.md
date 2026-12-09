@@ -45,8 +45,10 @@ Durées programmées, hors attente du scan du QR code et de la réponse à la qu
 | Reproductible, solution de secours | `npm run demo` (interactive) ou `npm run demo:auto` (100 % automatique) rejoue les quatre scénarios (`SERVICE=scolarite npm run demo:auto` : le visiteur du scénario 1 cherche la Scolarité au lieu de l'Administration) |
 
 ## 1. Installation (une fois)
-Node.js LTS 22.13 ou plus (https://nodejs.org), puis dans le dossier du projet :
+Node.js LTS 22.13 ou plus (https://nodejs.org). Récupérer le projet, puis l'installer :
 ```
+git clone https://github.com/islemKH3/borne-interactive
+cd borne-interactive
 npm run install:all
 ```
 Sous Windows, si PowerShell bloque `npm` : `Set-ExecutionPolicy -Scope CurrentUser -ExecutionPolicy RemoteSigned`.
@@ -56,6 +58,8 @@ Sous Windows, si PowerShell bloque `npm` : `Set-ExecutionPolicy -Scope CurrentUs
 npm start
 ```
 Ouvrez deux fenêtres côte à côte : **la borne** http://localhost:5173 (F11, plein écran) et **la supervision** http://localhost:5173/context. Le téléphone doit être sur le même Wi-Fi que l'ordinateur pour le QR code.
+
+**Cartes de démonstration** (saisie manuelle sur la borne ou via `/context`) : `ETU-001` (étudiant), `ETU-002` (anglais), `ETU-003` (mobilité réduite, fauteuil), `PRO-001` (professeur).
 
 ## 3. Démonstration en direct
 Sur `/context`, la section « Démonstration en direct » liste, pour chaque scénario, des étapes avec leurs boutons : « Démarrer le scénario », puis chaque étape, puis « Fin de session (l'écran s'éteint) ». Les actions de l'utilisateur (clic sur Itinéraire, scan, réponse Oui/Non, « Interface complète ») peuvent aussi être faites directement sur la borne et le téléphone. D'autres commandes (changement de salle, pannes du capteur d'affluence, de la base de données ou du lecteur RFID) sont en bas de page.
