@@ -5,10 +5,12 @@ Application de borne interactive en mode paysage : identification par carte, emp
 Le QR code de l'itinéraire ouvre sur le téléphone une page qui suit la personne en direct : position (balises RFID), trajet restant, recalcul si un ascenseur tombe en panne. Un cockpit de simulation (`/sim`) pilote l'heure, la carte, les balises et les pannes, sans rien installer de plus.
 
 ## Lancer
+Depuis le dossier à la racine du projet (celui qui contient `middleware/` et `borne-app/`), pas depuis `borne-app/` :
 ```
-npm install
-npm run dev
+npm run install:all
+npm start
 ```
+`npm start` démarre ensemble la borne, le back et le middleware. Lancer seulement `npm run dev` dans `borne-app/` ouvre la borne sans le middleware : aucune adaptation du contexte ne fonctionnerait.
 - Borne : http://localhost:5173 (plein écran, F11)
 - Supervision : http://localhost:5173/context
 
